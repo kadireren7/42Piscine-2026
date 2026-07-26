@@ -1,8 +1,20 @@
-int	ft_fibonacci(int i)
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_fibonacci.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/26 12:00:00 by kaaltint          #+#    #+#             */
+/*   Updated: 2026/07/26 23:00:00 by kaaltint         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+int	ft_fibonacci(int index)
 {
-	if (i < 0)
+	if (index < 0)
 		return (-1);
-	if (i < 2)
-		return (i);
-	return (ft_fibonacci(i - 1) + ft_fibonacci(i - 2));
+	if (index < 2)
+		return (index);
+	return (ft_fibonacci(index - 1) + ft_fibonacci(index - 2));
 }

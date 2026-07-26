@@ -1,79 +1,78 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_split.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/26 12:00:00 by kaaltint          #+#    #+#             */
+/*   Updated: 2026/07/26 23:00:00 by kaaltint         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <stdlib.h>
 
-static int	ft_sep(char c, char *set)
+static int	ft_sep(char c, char *charset)
 {
-	while (*set)
-		if (c == *set++)
+	while (*charset)
+		if (c == *charset++)
 			return (1);
 	return (0);
 }
 
-static int	ft_words(char *s, char *set)
+static int	ft_words(char *str, char *charset)
 {
-	int	n;
+	int	count;
 
-	n = 0;
-	while (*s)
+	count = 0;
+	while (*str)
 	{
-		while (*s && ft_sep(*s, set))
-			s++;
-		if (*s)
-			n++;
-		while (*s && !ft_sep(*s, set))
-			s++;
+		while (*str && ft_sep(*str, charset))
+			str++;
+		if (*str)
+			count++;
+		while (*str && !ft_sep(*str, charset))
+			str++;
 	}
-	return (n);
+	return (count);
 }
 
-static char	*ft_word(char *s, int len)
+static char	*ft_word(char *str, int len)
 {
-	char	*out;
+	char	*word;
 	int		i;
 
-	out = malloc(len + 1);
-	if (!out)
+	word = malloc(len + 1);
+	if (!word)
 		return (0);
-	i = 0;
-	while (i < len)
-	{
-		out[i] = s[i];
-		i++;
-	}
-	out[i] = '\0';
-	return (out);
+	i = -1;
+	while (++i < len)
+		word[i] = str[i];
+	word[len] = '\0';
+	return (word);
 }
 
-static char	**ft_free(char **tab, int n)
+char	**ft_split(char *str, char *charset)
 {
-	while (n--)
-		free(tab[n]);
-	free(tab);
-	return (0);
-}
-
-char	**ft_split(char *str, char *set)
-{
-	char	**tab;
+	char	**out;
 	int		i;
 	int		len;
 
-	tab = malloc(sizeof(char *) * (ft_words(str, set) + 1));
-	if (!tab)
+	out = malloc(sizeof(char *) * (ft_words(str, charset) + 1));
+	if (!out)
 		return (0);
 	i = 0;
 	while (*str)
 	{
-		while (*str && ft_sep(*str, set))
+		while (*str && ft_sep(*str, charset))
 			str++;
 		len = 0;
-		while (str[len] && !ft_sep(str[len], set))
+		while (str[len] && !ft_sep(str[len], charset))
 			len++;
-		if (len && !(tab[i] = ft_word(str, len)))
-			return (ft_free(tab, i));
 		if (len)
-			i++;
+			out[i++] = ft_word(str, len);
 		str += len;
 	}
-	tab[i] = 0;
-	return (tab);
+	out[i] = 0;
+	return (out);
 }

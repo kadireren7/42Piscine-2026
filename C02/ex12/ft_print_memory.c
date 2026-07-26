@@ -1,79 +1,76 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_print_memory.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/26 12:00:00 by kaaltint          #+#    #+#             */
+/*   Updated: 2026/07/26 23:00:00 by kaaltint         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <unistd.h>
 
-static void	ft_addr(unsigned long addr)
+static void	ft_put_hex(unsigned long n, int size)
 {
-	char	*base;
-	char	d[16];
-	int	i;
+	char	*hex;
 
-	base = "0123456789abcdef";
-	i = 15;
-	while (i >= 0)
-	{
-		d[i] = base[addr % 16];
-		addr /= 16;
-		i--;
-	}
-	write(1, d, 16);
+	hex = "0123456789abcdef";
+	if (size > 1)
+		ft_put_hex(n / 16, size - 1);
+	write(1, &hex[n % 16], 1);
 }
 
-static void	ft_hex_line(unsigned char *p, unsigned int len)
+static void	ft_put_chars(unsigned char *str, unsigned int size)
 {
-	char	*base;
+	unsigned int	i;
+	char			c;
+
+	i = 0;
+	while (i < size)
+	{
+		c = str[i];
+		if (c < 32 || c > 126)
+			c = '.';
+		write(1, &c, 1);
+		i++;
+	}
+}
+
+static void	ft_put_line(unsigned char *str, unsigned int size)
+{
 	unsigned int	i;
 
-	base = "0123456789abcdef";
+	ft_put_hex((unsigned long)str, 16);
+	write(1, ": ", 2);
 	i = 0;
 	while (i < 16)
 	{
-		if (i < len)
-		{
-			write(1, &base[p[i] / 16], 1);
-			write(1, &base[p[i] % 16], 1);
-		}
+		if (i < size)
+			ft_put_hex(str[i], 2);
 		else
 			write(1, "  ", 2);
-		if (i % 2 == 1)
+		if (i % 2)
 			write(1, " ", 1);
 		i++;
 	}
-}
-
-static void	ft_text(unsigned char *p, unsigned int len)
-{
-	unsigned int	i;
-	char			dot;
-
-	dot = '.';
-	i = 0;
-	while (i < len)
-	{
-		if (p[i] >= 32 && p[i] <= 126)
-			write(1, &p[i], 1);
-		else
-			write(1, &dot, 1);
-		i++;
-	}
+	ft_put_chars(str, size);
+	write(1, "\n", 1);
 }
 
 void	*ft_print_memory(void *addr, unsigned int size)
 {
-	unsigned int		i;
-	unsigned int		len;
-	unsigned char	*p;
+	unsigned int	i;
+	unsigned int	line_size;
 
-	p = (unsigned char *)addr;
 	i = 0;
 	while (i < size)
 	{
-		len = size - i;
-		if (len > 16)
-			len = 16;
-		ft_addr((unsigned long)(p + i));
-		write(1, ": ", 2);
-		ft_hex_line(p + i, len);
-		ft_text(p + i, len);
-		write(1, "\n", 1);
+		line_size = size - i;
+		if (line_size > 16)
+			line_size = 16;
+		ft_put_line((unsigned char *)addr + i, line_size);
 		i += 16;
 	}
 	return (addr);

@@ -1,54 +1,59 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_putnbr_base.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/26 12:00:00 by kaaltint          #+#    #+#             */
+/*   Updated: 2026/07/26 23:00:00 by kaaltint         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <unistd.h>
 
 static int	ft_base_len(char *base)
 {
-	int	len;
+	int	i;
 	int	j;
 
-	len = 0;
-	while (base[len] != '\0')
+	i = 0;
+	while (base[i])
 	{
-		if (base[len] == '+' || base[len] == '-'
-			|| base[len] <= 32 || base[len] == 127)
+		if (base[i] == '+' || base[i] == '-' || base[i] <= 32)
 			return (0);
-		j = len + 1;
-		while (base[j] != '\0')
-		{
-			if (base[len] == base[j])
+		j = 0;
+		while (j < i)
+			if (base[j++] == base[i])
 				return (0);
-			j++;
-		}
-		len++;
+		i++;
 	}
-	if (len < 2)
+	if (i < 2)
 		return (0);
-	return (len);
+	return (i);
 }
 
-static void	ft_write_nbr(unsigned int nbr, char *base, int len)
+static void	ft_write_base(unsigned int nb, char *base, int len)
 {
-	char	c;
-
-	if (nbr >= (unsigned int)len)
-		ft_write_nbr(nbr / len, base, len);
-	c = base[nbr % len];
-	write(1, &c, 1);
+	if (nb >= (unsigned int)len)
+		ft_write_base(nb / len, base, len);
+	write(1, &base[nb % len], 1);
 }
 
 void	ft_putnbr_base(int nbr, char *base)
 {
-	int			len;
-	unsigned int	n;
+	int				len;
+	unsigned int	nb;
 
 	len = ft_base_len(base);
-	if (len == 0)
+	if (!len)
 		return ;
 	if (nbr < 0)
 	{
 		write(1, "-", 1);
-		n = -(unsigned int)nbr;
+		nb = -(unsigned int)nbr;
 	}
 	else
-		n = nbr;
-	ft_write_nbr(n, base, len);
+		nb = nbr;
+	ft_write_base(nb, base, len);
 }

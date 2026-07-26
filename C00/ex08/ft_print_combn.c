@@ -1,32 +1,43 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_print_combn.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/26 12:00:00 by kaaltint          #+#    #+#             */
+/*   Updated: 2026/07/26 23:00:00 by kaaltint         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <unistd.h>
 
-static void	ft_comb(char *d, int pos, int n)
+static void	ft_build(char *digits, int pos, int n)
 {
-	char	c;
+	char	next;
 
 	if (pos == n)
 	{
-		write(1, d, n);
-		if (d[0] != '9' - n + 1)
+		write(1, digits, n);
+		if (digits[0] != '0' + 10 - n)
 			write(1, ", ", 2);
 		return ;
 	}
 	if (pos == 0)
-		c = '0';
+		next = '0';
 	else
-		c = d[pos - 1] + 1;
-	while (c <= '9')
+		next = digits[pos - 1] + 1;
+	while (next <= '9' - (n - pos - 1))
 	{
-		d[pos] = c;
-		ft_comb(d, pos + 1, n);
-		c++;
+		digits[pos] = next++;
+		ft_build(digits, pos + 1, n);
 	}
 }
 
 void	ft_print_combn(int n)
 {
-	char	d[9];
+	char	digits[10];
 
 	if (n > 0 && n < 10)
-		ft_comb(d, 0, n);
+		ft_build(digits, 0, n);
 }

@@ -1,15 +1,27 @@
-static int	ft_is_prime(int nb)
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_find_next_prime.c                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/26 12:00:00 by kaaltint          #+#    #+#             */
+/*   Updated: 2026/07/26 23:00:00 by kaaltint         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+int	ft_is_prime(int nb)
 {
-	int	div;
+	int	i;
 
 	if (nb < 2)
 		return (0);
-	div = 2;
-	while (div <= nb / div)
+	i = 2;
+	while (i <= nb / i)
 	{
-		if (nb % div == 0)
+		if (nb % i == 0)
 			return (0);
-		div++;
+		i++;
 	}
 	return (1);
 }
@@ -17,7 +29,7 @@ static int	ft_is_prime(int nb)
 int	ft_find_next_prime(int nb)
 {
 	if (nb < 2)
-		return (2);
+		nb = 2;
 	while (!ft_is_prime(nb))
 		nb++;
 	return (nb);

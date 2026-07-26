@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_convert_base2.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/26 12:00:00 by kaaltint          #+#    #+#             */
+/*   Updated: 2026/07/26 23:00:00 by kaaltint         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 int	ft_base_len(char *base)
 {
 	int	i;
@@ -8,9 +20,9 @@ int	ft_base_len(char *base)
 	{
 		if (base[i] == '+' || base[i] == '-' || base[i] <= 32)
 			return (0);
-		j = i + 1;
-		while (base[j])
-			if (base[i] == base[j++])
+		j = 0;
+		while (j < i)
+			if (base[j++] == base[i])
 				return (0);
 		i++;
 	}
@@ -19,7 +31,7 @@ int	ft_base_len(char *base)
 	return (i);
 }
 
-static int	ft_digit(char c, char *base)
+static int	ft_index(char c, char *base)
 {
 	int	i;
 
@@ -33,24 +45,19 @@ static int	ft_digit(char c, char *base)
 
 int	ft_atoi_base(char *str, char *base)
 {
-	unsigned int	n;
-	int				sign;
-	int				digit;
+	int	sign;
+	int	value;
+	int	len;
 
-	while ((*str >= 9 && *str <= 13) || *str == ' ')
+	len = ft_base_len(base);
+	while (*str == ' ' || (*str >= 9 && *str <= 13))
 		str++;
 	sign = 1;
 	while (*str == '+' || *str == '-')
 		if (*str++ == '-')
 			sign = -sign;
-	n = 0;
-	digit = ft_digit(*str, base);
-	while (digit >= 0)
-	{
-		n = n * ft_base_len(base) + digit;
-		digit = ft_digit(*++str, base);
-	}
-	if (sign < 0)
-		return (-n);
-	return (n);
+	value = 0;
+	while (ft_index(*str, base) >= 0)
+		value = value * len + ft_index(*str++, base);
+	return (value * sign);
 }

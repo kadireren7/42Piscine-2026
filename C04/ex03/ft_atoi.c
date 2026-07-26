@@ -1,9 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_atoi.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/26 12:00:00 by kaaltint          #+#    #+#             */
+/*   Updated: 2026/07/26 23:00:00 by kaaltint         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 int	ft_atoi(char *str)
 {
 	int	sign;
-	int	res;
+	int	value;
 
-	while ((*str >= 9 && *str <= 13) || *str == ' ')
+	while (*str == ' ' || (*str >= 9 && *str <= 13))
 		str++;
 	sign = 1;
 	while (*str == '+' || *str == '-')
@@ -12,11 +24,8 @@ int	ft_atoi(char *str)
 			sign = -sign;
 		str++;
 	}
-	res = 0;
+	value = 0;
 	while (*str >= '0' && *str <= '9')
-	{
-		res = res * 10 + (*str - '0');
-		str++;
-	}
-	return (res * sign);
+		value = value * 10 + *str++ - '0';
+	return (value * sign);
 }

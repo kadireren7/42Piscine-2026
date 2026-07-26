@@ -1,15 +1,27 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_sqrt.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/26 12:00:00 by kaaltint          #+#    #+#             */
+/*   Updated: 2026/07/26 23:00:00 by kaaltint         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 int	ft_sqrt(int nb)
 {
-	int	root;
+	int	i;
 
 	if (nb <= 0)
 		return (0);
-	root = 1;
-	while (root <= nb / root)
+	i = 1;
+	while (i <= nb / i)
 	{
-		if (root * root == nb)
-			return (root);
-		root++;
+		if (i * i == nb)
+			return (i);
+		i++;
 	}
 	return (0);
 }

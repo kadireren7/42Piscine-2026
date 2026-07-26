@@ -1,56 +1,58 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_convert_base.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/26 12:00:00 by kaaltint          #+#    #+#             */
+/*   Updated: 2026/07/26 23:00:00 by kaaltint         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <stdlib.h>
 
 int	ft_base_len(char *base);
 int	ft_atoi_base(char *str, char *base);
 
-static int	ft_out_len(int n, int len)
+static int	ft_num_len(int n, int base_len)
 {
-	int	size;
+	int	len;
 
-	size = (n < 0);
-	if (n == 0)
-		return (1);
+	len = (n <= 0);
 	while (n)
 	{
-		n /= len;
-		size++;
+		n /= base_len;
+		len++;
 	}
-	return (size);
+	return (len);
 }
 
-static void	ft_fill(char *out, int n, char *base, int size)
+char	*ft_convert_base(char *nbr, char *base_from, char *base_to)
 {
-	unsigned int	nb;
+	char			*out;
+	int				n;
 	int				len;
+	unsigned int	value;
 
-	len = ft_base_len(base);
-	nb = n;
+	if (!ft_base_len(base_from) || !ft_base_len(base_to))
+		return (0);
+	n = ft_atoi_base(nbr, base_from);
+	len = ft_num_len(n, ft_base_len(base_to));
+	out = malloc(len + 1);
+	if (!out)
+		return (0);
+	out[len] = '\0';
+	value = n;
 	if (n < 0)
 	{
 		out[0] = '-';
-		nb = -(unsigned int)n;
+		value = -(unsigned int)n;
 	}
-	out[size] = '\0';
-	while (size-- > (n < 0))
+	while (--len >= (n < 0))
 	{
-		out[size] = base[nb % len];
-		nb /= len;
+		out[len] = base_to[value % ft_base_len(base_to)];
+		value /= ft_base_len(base_to);
 	}
-}
-
-char	*ft_convert_base(char *nbr, char *from, char *to)
-{
-	char	*out;
-	int		n;
-	int		size;
-
-	if (!ft_base_len(from) || !ft_base_len(to))
-		return (0);
-	n = ft_atoi_base(nbr, from);
-	size = ft_out_len(n, ft_base_len(to));
-	out = malloc(size + 1);
-	if (!out)
-		return (0);
-	ft_fill(out, n, to, size);
 	return (out);
 }

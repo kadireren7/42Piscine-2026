@@ -1,32 +1,45 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_print_comb2.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/26 12:00:00 by kaaltint          #+#    #+#             */
+/*   Updated: 2026/07/26 23:00:00 by kaaltint         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <unistd.h>
 
-static void	ft_pair(int n)
+static void	ft_put_pair(int a, int b)
 {
-	char	d[2];
+	char	out[5];
 
-	d[0] = n / 10 + '0';
-	d[1] = n % 10 + '0';
-	write(1, d, 2);
+	out[0] = a / 10 + '0';
+	out[1] = a % 10 + '0';
+	out[2] = ' ';
+	out[3] = b / 10 + '0';
+	out[4] = b % 10 + '0';
+	write(1, out, 5);
 }
 
 void	ft_print_comb2(void)
 {
-	int	x;
-	int	y;
+	int	a;
+	int	b;
 
-	x = 0;
-	while (x <= 98)
+	a = 0;
+	while (a <= 98)
 	{
-		y = x + 1;
-		while (y <= 99)
+		b = a + 1;
+		while (b <= 99)
 		{
-			ft_pair(x);
-			write(1, " ", 1);
-			ft_pair(y);
-			if (x != 98)
+			ft_put_pair(a, b);
+			if (a != 98)
 				write(1, ", ", 2);
-			y++;
+			b++;
 		}
-		x++;
+		a++;
 	}
 }

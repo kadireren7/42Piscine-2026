@@ -1,18 +1,31 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_putnbr.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kaaltint@student.42istanbul.com.tr         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/26 12:00:00 by kaaltint          #+#    #+#             */
+/*   Updated: 2026/07/26 23:00:00 by kaaltint         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <unistd.h>
 
 void	ft_putnbr(int nb)
 {
-	char	c;
-	long	n;
+	unsigned int	value;
+	char			digit;
 
-	n = nb;
-	if (n < 0)
+	if (nb < 0)
 	{
 		write(1, "-", 1);
-		n = -n;
+		value = -(unsigned int)nb;
 	}
-	if (n >= 10)
-		ft_putnbr(n / 10);
-	c = n % 10 + '0';
-	write(1, &c, 1);
+	else
+		value = nb;
+	if (value >= 10)
+		ft_putnbr(value / 10);
+	digit = value % 10 + '0';
+	write(1, &digit, 1);
 }
