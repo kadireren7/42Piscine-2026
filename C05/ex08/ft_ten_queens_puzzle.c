@@ -12,7 +12,7 @@
 
 #include <unistd.h>
 
-static int	ft_safe(int *board, int col, int row)
+int	ft_safe(int *board, int col, int row)
 {
 	int	i;
 	int	diff;
@@ -30,7 +30,7 @@ static int	ft_safe(int *board, int col, int row)
 	return (1);
 }
 
-static int	ft_solve(int *board, int col)
+int	ft_solve(int *board, int col)
 {
 	char	line[11];
 	int		row;

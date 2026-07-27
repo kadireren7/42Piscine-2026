@@ -13,7 +13,7 @@
 #include <stdlib.h>
 #include "ft_stock_str.h"
 
-static int	ft_strlen(char *str)
+int	ft_strlen(char *str)
 {
 	int	len;
 
@@ -23,7 +23,7 @@ static int	ft_strlen(char *str)
 	return (len);
 }
 
-static char	*ft_strdup(char *str, int len)
+char	*ft_strdup(char *str, int len)
 {
 	char	*copy;
 	int		i;

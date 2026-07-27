@@ -12,7 +12,7 @@
 
 #include <stdlib.h>
 
-static int	ft_sep(char c, char *charset)
+int	ft_sep(char c, char *charset)
 {
 	while (*charset)
 		if (c == *charset++)
@@ -20,7 +20,7 @@ static int	ft_sep(char c, char *charset)
 	return (0);
 }
 
-static int	ft_count(char *str, char *charset)
+int	ft_count(char *str, char *charset)
 {
 	int	count;
 
@@ -37,7 +37,7 @@ static int	ft_count(char *str, char *charset)
 	return (count);
 }
 
-static char	*ft_copy(char *str, int len)
+char	*ft_copy(char *str, int len)
 {
 	char	*word;
 	int		i;

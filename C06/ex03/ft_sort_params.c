@@ -12,7 +12,7 @@
 
 #include <unistd.h>
 
-static int	ft_strcmp(char *a, char *b)
+int	ft_strcmp(char *a, char *b)
 {
 	while (*a && *a == *b)
 	{
@@ -22,7 +22,7 @@ static int	ft_strcmp(char *a, char *b)
 	return ((unsigned char)*a - (unsigned char)*b);
 }
 
-static void	ft_put_params(int argc, char **argv)
+void	ft_put_params(int argc, char **argv)
 {
 	int	i;
 	int	j;

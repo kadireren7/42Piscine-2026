@@ -12,7 +12,7 @@
 
 #include <stdlib.h>
 
-static int	ft_strlen(char *str)
+int	ft_strlen(char *str)
 {
 	int	len;
 
@@ -22,7 +22,7 @@ static int	ft_strlen(char *str)
 	return (len);
 }
 
-static int	ft_total_len(int size, char **strs, char *sep)
+int	ft_total_len(int size, char **strs, char *sep)
 {
 	int		len;
 	int		i;
@@ -34,7 +34,7 @@ static int	ft_total_len(int size, char **strs, char *sep)
 	return (len);
 }
 
-static void	ft_join(char *out, int size, char **strs, char *sep)
+void	ft_join(char *out, int size, char **strs, char *sep)
 {
 	int	i;
 	int	j;

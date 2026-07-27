@@ -12,7 +12,7 @@
 
 #include <unistd.h>
 
-static void	ft_put_pair(int a, int b)
+void	ft_put_pair(int a, int b)
 {
 	char	out[5];
 

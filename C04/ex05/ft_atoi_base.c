@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-static int	ft_base_index(char c, char *base)
+int	ft_base_index(char c, char *base)
 {
 	int	i;
 
@@ -24,7 +24,7 @@ static int	ft_base_index(char c, char *base)
 	return (-1);
 }
 
-static int	ft_base_len(char *base)
+int	ft_base_len(char *base)
 {
 	int	i;
 	int	j;

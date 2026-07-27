@@ -12,7 +12,7 @@
 
 #include <unistd.h>
 
-static void	ft_put_hex(unsigned long n, int size)
+void	ft_put_hex(unsigned long n, int size)
 {
 	char	*hex;
 
@@ -22,7 +22,7 @@ static void	ft_put_hex(unsigned long n, int size)
 	write(1, &hex[n % 16], 1);
 }
 
-static void	ft_put_chars(unsigned char *str, unsigned int size)
+void	ft_put_chars(unsigned char *str, unsigned int size)
 {
 	unsigned int	i;
 	char			c;
@@ -38,7 +38,7 @@ static void	ft_put_chars(unsigned char *str, unsigned int size)
 	}
 }
 
-static void	ft_put_line(unsigned char *str, unsigned int size)
+void	ft_put_line(unsigned char *str, unsigned int size)
 {
 	unsigned int	i;
 

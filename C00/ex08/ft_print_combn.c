@@ -12,7 +12,7 @@
 
 #include <unistd.h>
 
-static void	ft_build(char *digits, int pos, int n)
+void	ft_build(char *digits, int pos, int n)
 {
 	char	next;
 

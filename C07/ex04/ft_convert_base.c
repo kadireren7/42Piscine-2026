@@ -15,7 +15,7 @@
 int	ft_base_len(char *base);
 int	ft_atoi_base(char *str, char *base);
 
-static int	ft_num_len(int n, int base_len)
+int	ft_num_len(int n, int base_len)
 {
 	int	len;
 

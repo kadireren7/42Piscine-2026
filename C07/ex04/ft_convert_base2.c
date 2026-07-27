@@ -31,7 +31,7 @@ int	ft_base_len(char *base)
 	return (i);
 }
 
-static int	ft_index(char c, char *base)
+int	ft_index(char c, char *base)
 {
 	int	i;
 

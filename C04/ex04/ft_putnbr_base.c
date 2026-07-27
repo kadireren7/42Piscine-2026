@@ -12,7 +12,7 @@
 
 #include <unistd.h>
 
-static int	ft_base_len(char *base)
+int	ft_base_len(char *base)
 {
 	int	i;
 	int	j;
@@ -33,7 +33,7 @@ static int	ft_base_len(char *base)
 	return (i);
 }
 
-static void	ft_write_base(unsigned int nb, char *base, int len)
+void	ft_write_base(unsigned int nb, char *base, int len)
 {
 	if (nb >= (unsigned int)len)
 		ft_write_base(nb / len, base, len);
